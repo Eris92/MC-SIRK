@@ -12,6 +12,7 @@ npm test
 |---|---|
 | entrypoint `npm test` | `run-tests.js` |
 | finalna struktura repozytorium | `validate-repository-layout.js` |
+| statyczna kontrola sekretów i nowych prymitywów wykonania | `scripts/security-review.js` |
 | kontrakty architektury | `validate-architecture.js` |
 
 Kolejność uruchamiania definiuje `scripts/run-tests.js`: najpierw `validate-repository-layout.js`, potem `validate-architecture.js`, na końcu `test/*.test.js` posortowane po nazwie.
