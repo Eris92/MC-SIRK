@@ -22,8 +22,7 @@ function fill(template, values) {
 
 function renderDocument(options) {
     options = options || {};
-    var templatePath = options.templatePath || DEFAULT_TEMPLATE;
-    var template = fs.readFileSync(templatePath, "utf8");
+    var template = fs.readFileSync(DEFAULT_TEMPLATE, "utf8");
     return fill(template, {
         LANG: escapeHtml(options.lang || "pl"),
         TITLE: escapeHtml(options.title),
@@ -125,7 +124,5 @@ function renderJiraAssetProtocol(data) {
 
 module.exports = {
     escapeHtml: escapeHtml,
-    renderDocument: renderDocument,
-    renderJiraAssetProtocol: renderJiraAssetProtocol,
-    templatePath: DEFAULT_TEMPLATE
+    renderJiraAssetProtocol: renderJiraAssetProtocol
 };

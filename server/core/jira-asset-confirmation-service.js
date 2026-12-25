@@ -2,6 +2,7 @@
 
 var httpClient = require("./http-client.js");
 var shared = require("./shared.js");
+var renderer = require("./document-template-renderer.js");
 
 var MAX_CHANGES = 20;
 var REF_PAGE_SIZE = 500;
@@ -43,10 +44,7 @@ module.exports.createJiraAssetConfirmationService = function (options) {
         if (!/^[1-9][0-9]*$/.test(objectId) || !Number.isSafeInteger(Number(objectId))) {
             return Promise.reject(new Error("Jira audit object identity is invalid."));
         }
-        function escapeHtml(value) {
-            return text(value, 500).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-        }
+        function escapeHtml(value) { return renderer.escapeHtml(text(value, 500)); }
         function actorLabel(actor) {
             return escapeHtml(actor.name) + " (" + escapeHtml(actor.login) + ")";
         }

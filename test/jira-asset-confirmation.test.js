@@ -44,5 +44,10 @@ function variable() { return { control: "asset", name: "PcName", jiraAsset: { aq
     await assert.rejects(function () { return service.apply(commentFailure, audit()); }, /partial update\/audit: 1\/1 ownership changes applied; 0 audit comments confirmed/);
     assert.strictEqual(puts.length, before + 1, "Audit failure after a verified CMDB write is explicitly partial.");
     assert.strictEqual(comments.length, 2, "Failed audit must not be acknowledged as written.");
+    failComment = false; live["1003"] = "";
+    var special = audit(); special.requestId = "<&\"'>" + "x".repeat(600);
+    await service.apply(await service.snapshot(user(), [{ assetId: "1003", action: "receive" }], variable()), special);
+    var html = comments[comments.length - 1].json.comment;
+    assert.ok(html.indexOf("request ID: &lt;&amp;&quot;&#39;&gt;" + "x".repeat(495) + "</p>") >= 0, "Comment must cap at 500 before HTML encoding.");
     console.log("Jira per-asset confirmation snapshots, stale gate, cache refresh and verified writes: OK");
 })().catch(function (error) { console.error(error && error.stack || error); process.exitCode = 1; });
