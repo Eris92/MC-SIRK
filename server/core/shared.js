@@ -159,12 +159,6 @@ function parseJsonObject(value, fallback) {
     } catch (error) { return copy(fallback || {}); }
 }
 
-function parseJsonArray(value, fallback) {
-    if (Array.isArray(value)) return value;
-    try { value = JSON.parse(String(value || "")); return Array.isArray(value) ? value : copy(fallback || []); }
-    catch (error) { return copy(fallback || []); }
-}
-
 function send(res, status, type, body) {
     res.statusCode = status;
     if (typeof res.set === "function") {
@@ -185,8 +179,8 @@ module.exports = {
     cleanText: cleanText, copy: copy, dispatch: dispatch, findUser: findUser,
     getDomain: getDomain, getUserGroups: getUserGroups, getWebServer: getWebServer,
     isSiteAdmin: isSiteAdmin, isUserInAnyGroup: isUserInAnyGroup,
-    isUserInGroup: isUserInGroup, normalizeRelativePath: normalizeRelativePath,
-    parseJsonArray: parseJsonArray, parseJsonObject: parseJsonObject,
+    normalizeRelativePath: normalizeRelativePath,
+    parseJsonObject: parseJsonObject,
     randomId: randomId, readJson: readJson, send: send, sendJson: sendJson,
     userName: userName, writeJsonAtomic: writeJsonAtomic
 };
